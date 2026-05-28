@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Valoración inmobiliaria | Indago Finques</title>
+  <meta name="description" content="Herramienta interna de valoración inmobiliaria para pisos y casas. Informe descargable en PDF.">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --blue-950: #12345a;
+      --blue-900: #1a4675;
+      --blue-800: #245b93;
+      --blue-700: #3477b7;
+      --blue-100: #edf5fc;
+      --blue-50: #f6f9fd;
+      --white: #ffffff;
+      --bg: #f6f8fb;
+      --ink: #172235;
+      --muted: #657386;
+      --line: rgba(18,52,90,.12);
+      --shadow: 0 20px 55px rgba(18,52,90,.12);
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--blue-950);
+      color: rgba(255,255,255,.86);
+      font-size: 14px;
+    }
+
+    .topbar .container {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(18,52,90,.95), rgba(36,91,147,.86)),
+        url("https://indagofinques.com/wp-content/uploads/2026/01/asa-1.png") center/cover;
+      color: white;
+      padding: 74px 0 92px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 34px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 24px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: rgba(255,255,255,.76);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      max-width: 860px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,.84);
+      font-size: 19px;
+      max-width: 760px;
+    }
+
+    .main {
+      margin-top: -48px;
+      padding-bottom: 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 26px 28px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+    }
+
+    .card-header h2 {
+      color: var(--blue-950);
+      font-size: 26px;
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+
+    .card-header p {
+      color: var(--muted);
+    }
+
+    .form-body {
+      padding: 28px;
+    }
+
+    .section-title {
+      color: var(--blue-950);
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin: 28px 0 14px;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      color: var(--blue-950);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(18,52,90,.16);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+      background: #fbfcfe;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue-700);
+      box-shadow: 0 0 0 4px rgba(52,119,183,.12);
+    }
+
+
+    .price-editor {
+      background: var(--blue-50);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .price-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .price-editor-head strong {
+      color: var(--blue-950);
+      font-size: 16px;
+    }
+
+    .price-editor-head span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .price-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .price-editor-grid.single-price {
+      grid-template-columns: 1fr;
+    }
+
+    .price-editor-grid label {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .price-editor-grid input {
+      background: white;
+      font-weight: 800;
+    }
+
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    button {
+      min-height: 50px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--blue-900);
+      color: white;
+      box-shadow: 0 14px 30px rgba(18,52,90,.20);
+    }
+
+    .btn-secondary {
+      background: var(--blue-100);
+      color: var(--blue-950);
+    }
+
+    .result {
+      position: sticky;
+      top: 24px;
+    }
+
+    .result-body {
+      padding: 28px;
+    }
+
+    .price-box {
+      background: linear-gradient(135deg, var(--blue-950), var(--blue-800));
+      color: white;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .price-box span {
+      display: block;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .range {
+      color: rgba(255,255,255,.82);
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .metric {
+      background: var(--blue-50);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .metric small {
+      display: block;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .metric strong {
+      color: var(--blue-950);
+      font-size: 20px;
+    }
+
+    .report-preview {
+      background: #fbfcfe;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .report-preview h3 {
+      color: var(--blue-950);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .report-preview p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      background: var(--blue-100);
+      color: var(--blue-950);
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .fields,
+      .actions,
+      .metrics,
+      .price-editor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 52px 0 76px;
+      }
+
+      .form-body,
+      .result-body {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Indago Finques · Valoración inmobiliaria</span>
+      <span>Informe orientativo descargable en PDF</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-mark">IF</div>
+        <div>
+          <strong>Indago</strong>
+          <span>Finques</span>
+        </div>
+      </div>
+
+      <h1>Valoración orientativa de piso o casa</h1>
+      <p>
+        Introduce manualmente el precio €/m² de referencia, completa los datos básicos del inmueble y descarga un informe orientativo en PDF.
+      </p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>Datos de valoración</h2>
+          <p>Introduce manualmente el precio €/m² y completa los datos del inmueble.</p>
+        </div>
+
+        <form class="form-body" id="valuationForm">
+          <div class="price-editor">
+            <div class="price-editor-head">
+              <strong>Precio de referencia editable</strong>
+              <span>Uso interno</span>
+            </div>
+
+            <div class="price-editor-grid single-price">
+              <div>
+                <label for="manualPricePerSqm">Precio manual €/m²</label>
+                <input id="manualPricePerSqm" type="number" min="0" value="2200" placeholder="Ej. 2200" oninput="calculateValuation()">
+                <small style="display:block;margin-top:6px;color:#657386;font-weight:700;">Este valor es la base del cálculo. Si lo cambias, cambia la valoración.</small>
+              </div>
+            </div>
+          </div>
+
+          <p class="section-title">Datos del propietario</p>
+          <div class="fields">
+            <div>
+              <label for="ownerName">Nombre del cliente</label>
+              <input id="ownerName" type="text" placeholder="Ej. Laura García">
+            </div>
+
+            <div>
+              <label for="ownerPhone">Teléfono</label>
+              <input id="ownerPhone" type="tel" placeholder="Ej. 600 000 000">
+            </div>
+
+            <div class="field-full">
+              <label for="address">Dirección del inmueble</label>
+              <input id="address" type="text" placeholder="Ej. Sentmenat, Vinaròs, Sabadell...">
+            </div>
+          </div>
+
+          <p class="section-title">Características principales</p>
+          <div class="fields">
+            <div>
+              <label for="propertyType">Tipo de inmueble</label>
+              <select id="propertyType">
+                <option value="piso">Piso</option>
+                <option value="casa">Casa</option>
+              </select>
+            </div>
+            <div>
+              <label for="locationText">Zona / población</label>
+              <input id="locationText" type="text" placeholder="Ej. Sentmenat, Vinaròs, Sabadell...">
+            </div>
+
+            <div>
+              <label for="sqm">Superficie construida m²</label>
+              <input id="sqm" type="number" min="20" max="1000" value="90" oninput="calculateValuation()">
+            </div>
+
+            <div>
+              <label for="rooms">Habitaciones</label>
+              <input id="rooms" type="number" min="0" max="12" value="3">
+            </div>
+
+            <div>
+              <label for="bathrooms">Baños</label>
+              <input id="bathrooms" type="number" min="0" max="8" value="2">
+            </div>
+
+            <div>
+              <label for="year">Año de construcción</label>
+              <input id="year" type="number" min="1850" max="2026" value="2005">
+            </div>
+          </div>
+
+          <p class="section-title">Estado y extras</p>
+          <div class="fields">
+            <div>
+              <label for="condition">Estado</label>
+              <select id="condition">
+                <option value="reformar">A reformar</option>
+                <option value="correcto">Correcto</option>
+                <option value="bueno" selected>Buen estado</option>
+                <option value="reformado">Reformado</option>
+                <option value="premium">Alta calidad</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="floor">Planta</label>
+              <select id="floor">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Intermedia</option>
+                <option value="alta">Alta</option>
+                <option value="atico">Ático</option>
+                <option value="casa">Casa completa</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="elevator">Ascensor</label>
+              <select id="elevator">
+                <option value="no">No</option>
+                <option value="si" selected>Sí</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="terrace">Terraza / balcón / exterior</label>
+              <select id="terrace">
+                <option value="no">No</option>
+                <option value="pequena">Pequeño</option>
+                <option value="media" selected>Medio</option>
+                <option value="grande">Grande</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="parking">Parking / garaje</label>
+              <select id="parking">
+                <option value="no">No</option>
+                <option value="si">Sí</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="energy">Eficiencia energética</label>
+              <select id="energy">
+                <option value="desconocida">Desconocida</option>
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+
+            <div class="field-full">
+              <label for="notes">Observaciones</label>
+              <textarea id="notes" placeholder="Ej. Buena orientación, cerca de servicios, necesita actualización, vistas, jardín..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" onclick="calculateValuation()">Calcular valoración</button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">Limpiar datos</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card result">
+        <div class="card-header">
+          <h2>Resultado</h2>
+          <p>Resultado de la valoración orientativa.</p>
+        </div>
+
+        <div class="result-body">
+          <div class="price-box">
+            <span>Valor estimado</span>
+            <div class="price" id="estimatedPrice">—</div>
+            <div class="range" id="estimatedRange">Completa el formulario y calcula la valoración.</div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <small>Precio €/m²</small>
+              <strong id="pricePerSqm">—</strong>
+            </div>
+            <div class="metric">
+              <small>Precisión</small>
+              <strong id="confidence">—</strong>
+            </div>
+          </div>
+
+          <div class="report-preview" id="reportPreview">
+            <h3>Resumen del informe</h3>
+            <p>Cuando pulses “Calcular valoración”, aquí aparecerá el resumen del inmueble y los factores que afectan al precio.</p>
+          </div>
+
+          <div class="badge-list" id="factorBadges"></div>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" onclick="downloadPDF()">Descargar / guardar PDF</button>
+            <button type="button" class="btn-secondary" onclick="copySummary()">Copiar resumen</button>
+          </div>
+
+          <div class="disclaimer">
+            Esta valoración es orientativa y no sustituye una tasación oficial ni una valoración presencial profesional. El precio final puede variar según demanda, documentación, estado real, ubicación exacta y mercado.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="container">
+      <p class="footer-note">
+        Indago Finques · Herramienta interna de valoración orientativa
+      </p>
+    </div>
+  </main>
+
+  <script>
+    let lastValuation = null;
+    const multipliers = {
+      condition: {
+        reformar: 0.82,
+        correcto: 0.94,
+        bueno: 1,
+        reformado: 1.10,
+        premium: 1.20
+      },
+      floor: {
+        baja: 0.95,
+        media: 1,
+        alta: 1.03,
+        atico: 1.10,
+        casa: 1.02
+      },
+      elevator: {
+        no: 0.96,
+        si: 1.03
+      },
+      terrace: {
+        no: 0.97,
+        pequena: 1.02,
+        media: 1.05,
+        grande: 1.10
+      },
+      parking: {
+        no: 1,
+        si: 1.06
+      },
+      energy: {
+        desconocida: 1,
+        baja: 0.96,
+        media: 1,
+        alta: 1.04
+      }
+    };
+
+    function getValue(id) {
+      return document.getElementById(id).value;
+    }
+
+    function formatEuro(value) {
+      return new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat("es-ES", {
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function getConditionLabel(value) {
+      const labels = {
+        reformar: "A reformar",
+        correcto: "Correcto",
+        bueno: "Buen estado",
+        reformado: "Reformado",
+        premium: "Alta calidad"
+      };
+      return labels[value] || value;
+    }
+    function getTypeLabel(value) {
+      return value === "casa" ? "Casa" : "Piso";
+    }
+
+    function calculateValuation() {
+      const data = {
+        ownerName: getValue("ownerName") || "Cliente",
+        ownerPhone: getValue("ownerPhone") || "No indicado",
+        address: getValue("address") || "Dirección no indicada",
+        propertyType: getValue("propertyType"),
+        locationText: getValue("locationText") || "Zona no indicada",
+        manualPricePerSqm: Number(getValue("manualPricePerSqm")) || 0,
+        sqm: Number(getValue("sqm")) || 0,
+        rooms: Number(getValue("rooms")) || 0,
+        bathrooms: Number(getValue("bathrooms")) || 0,
+        year: Number(getValue("year")) || 0,
+        condition: getValue("condition"),
+        floor: getValue("floor"),
+        elevator: getValue("elevator"),
+        terrace: getValue("terrace"),
+        parking: getValue("parking"),
+        energy: getValue("energy"),
+        notes: getValue("notes") || "Sin observaciones adicionales."
+      };
+
+      if (data.sqm <= 0) {
+        alert("Introduce una superficie válida.");
+        return;
+      }
+
+      if (!data.manualPricePerSqm || data.manualPricePerSqm <= 0) {
+        alert("Introduce un precio manual €/m² válido.");
+        return;
+      }
+
+      const baseManualPricePerSqm = data.manualPricePerSqm;
+      let adjustedPricePerSqm = baseManualPricePerSqm;
+
+      adjustedPricePerSqm *= multipliers.condition[data.condition];
+      adjustedPricePerSqm *= multipliers.floor[data.floor];
+      adjustedPricePerSqm *= multipliers.elevator[data.elevator];
+      adjustedPricePerSqm *= multipliers.terrace[data.terrace];
+      adjustedPricePerSqm *= multipliers.parking[data.parking];
+      adjustedPricePerSqm *= multipliers.energy[data.energy];
+
+      if (data.rooms >= 4) adjustedPricePerSqm *= 1.03;
+      if (data.bathrooms >= 2) adjustedPricePerSqm *= 1.025;
+
+      const currentYear = new Date().getFullYear();
+      const age = currentYear - data.year;
+      if (data.year > 0) {
+        if (age <= 10) adjustedPricePerSqm *= 1.06;
+        else if (age <= 25) adjustedPricePerSqm *= 1.02;
+        else if (age <= 45) adjustedPricePerSqm *= 0.98;
+        else adjustedPricePerSqm *= 0.92;
+      }
+
+      if (data.propertyType === "casa") {
+        adjustedPricePerSqm *= 1.03;
+        document.getElementById("floor").value = "casa";
+      }
+
+      const estimated = Math.round((data.sqm * adjustedPricePerSqm) / 1000) * 1000;
+      const low = Math.round((estimated * 0.92) / 1000) * 1000;
+      const high = Math.round((estimated * 1.08) / 1000) * 1000;
+
+      let confidence = "Media";
+      if (data.address !== "Dirección no indicada" && data.year > 0 && data.notes.length > 12) {
+        confidence = "Alta";
+      } else if (data.sqm < 40 || data.address === "Dirección no indicada") {
+        confidence = "Baja";
+      }
+
+      const factors = [];
+      factors.push(getTypeLabel(data.propertyType));
+      if (data.locationText !== "Zona no indicada") factors.push(data.locationText);
+      factors.push(getConditionLabel(data.condition));
+      if (data.terrace !== "no") factors.push("Exterior / terraza");
+      if (data.parking === "si") factors.push("Parking");
+      if (data.elevator === "si") factors.push("Ascensor");
+      if (data.energy === "alta") factors.push("Buena eficiencia energética");
+
+      lastValuation = {
+        ...data,
+        basePricePerSqm: Math.round(baseManualPricePerSqm),
+        pricePerSqm: Math.round(adjustedPricePerSqm),
+        estimated,
+        low,
+        high,
+        confidence,
+        factors,
+        date: new Date().toLocaleDateString("es-ES")
+      };
+
+      updateResult();
+    }
+
+    function updateResult() {
+      const v = lastValuation;
+      if (!v) return;
+
+      document.getElementById("estimatedPrice").textContent = formatEuro(v.estimated);
+      document.getElementById("estimatedRange").textContent = "Rango orientativo: " + formatEuro(v.low) + " - " + formatEuro(v.high);
+      document.getElementById("pricePerSqm").textContent = formatNumber(v.pricePerSqm) + " €/m²";
+      document.getElementById("confidence").textContent = v.confidence;
+
+      document.getElementById("reportPreview").innerHTML = `
+        <h3>Resumen del informe</h3>
+        <p><strong>Cliente:</strong> ${escapeHTML(v.ownerName)}</p>
+        <p><strong>Inmueble:</strong> ${getTypeLabel(v.propertyType)} de ${v.sqm} m² en ${escapeHTML(v.locationText)}.</p>
+        <p><strong>Dirección:</strong> ${escapeHTML(v.address)}</p>
+        <p><strong>Estado:</strong> ${getConditionLabel(v.condition)} · ${v.rooms} habitaciones · ${v.bathrooms} baños.</p>
+        <p><strong>Precio manual utilizado:</strong> ${formatNumber(v.basePricePerSqm)} €/m².</p><p><strong>Valor estimado:</strong> ${formatEuro(v.estimated)}.</p>
+      `;
+
+      const badges = document.getElementById("factorBadges");
+      badges.innerHTML = "";
+      v.factors.forEach(factor => {
+        const div = document.createElement("div");
+        div.className = "badge";
+        div.textContent = factor;
+        badges.appendChild(div);
+      });
+    }
+
+    function escapeHTML(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function copySummary() {
+      if (!lastValuation) {
+        alert("Primero calcula la valoración.");
+        return;
+      }
+
+      const v = lastValuation;
+      const summary = `
+Informe orientativo de valoración - Indago Finques
+
+Cliente: ${v.ownerName}
+Teléfono: ${v.ownerPhone}
+Dirección: ${v.address}
+Tipo de inmueble: ${getTypeLabel(v.propertyType)}
+Zona / población: ${v.locationText}
+Superficie: ${v.sqm} m²
+Habitaciones: ${v.rooms}
+Baños: ${v.bathrooms}
+Estado: ${getConditionLabel(v.condition)}
+
+Valor estimado: ${formatEuro(v.estimated)}
+Rango orientativo: ${formatEuro(v.low)} - ${formatEuro(v.high)}
+Precio manual utilizado: ${formatNumber(v.basePricePerSqm)} €/m²
+Precio estimado ajustado por m²: ${formatNumber(v.pricePerSqm)} €/m²
+
+Observaciones: ${v.notes}
+
+Esta valoración es orientativa y no sustituye una tasación oficial ni una valoración presencial profesional.
+      `.trim();
+
+      navigator.clipboard.writeText(summary).then(() => {
+        alert("Resumen copiado.");
+      });
+    }
+
+    function downloadPDF() {
+      if (!lastValuation) {
+        alert("Primero calcula la valoración.");
+        return;
+      }
+
+      const v = lastValuation;
+
+      const reportHTML = `
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe valoración - Indago Finques</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #172235;
+      margin: 0;
+      background: #f6f8fb;
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+    }
+    .header {
+      background: #12345a;
+      color: white;
+      padding: 28px 34px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+    .header p {
+      margin: 0;
+      color: rgba(255,255,255,.78);
+    }
+    .content {
+      padding: 34px;
+    }
+    .price-box {
+      background: #edf5fc;
+      border: 1px solid #d8e5f2;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .price-box small {
+      display: block;
+      color: #657386;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 40px;
+      font-weight: 900;
+      color: #12345a;
+      margin-bottom: 6px;
+    }
+    h2 {
+      color: #12345a;
+      font-size: 20px;
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #d8e5f2;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: top;
+    }
+    td:first-child {
+      width: 34%;
+      color: #657386;
+      font-weight: bold;
+    }
+    .factors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      background: #edf5fc;
+      color: #12345a;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 13px;
+    }
+    .footer {
+      padding: 18px 34px 30px;
+      color: #657386;
+      font-size: 12px;
+      border-top: 1px solid #eef2f7;
+    }
+    .print-button {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      background: #12345a;
+      color: white;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(18,52,90,.22);
+    }
+    @media print {
+      body { background: white; }
+      .page { max-width: none; }
+      .print-button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-button" onclick="window.print()">Guardar como PDF</button>
+
+  <div class="page">
+    <div class="header">
+      <h1>Indago Finques</h1>
+      <p>Informe orientativo de valoración inmobiliaria</p>
+    </div>
+
+    <div class="content">
+      <div class="price-box">
+        <small>Valor estimado</small>
+        <div class="price">${formatEuro(v.estimated)}</div>
+        <div>Rango orientativo: <strong>${formatEuro(v.low)} - ${formatEuro(v.high)}</strong></div>
+      </div>
+
+      <h2>Datos del cliente</h2>
+      <table>
+        <tr><td>Cliente</td><td>${escapeHTML(v.ownerName)}</td></tr>
+        <tr><td>Teléfono</td><td>${escapeHTML(v.ownerPhone)}</td></tr>
+        <tr><td>Fecha del informe</td><td>${escapeHTML(v.date)}</td></tr>
+      </table>
+
+      <h2>Datos del inmueble</h2>
+      <table>
+        <tr><td>Dirección</td><td>${escapeHTML(v.address)}</td></tr>
+        <tr><td>Zona / población</td><td>${escapeHTML(v.locationText)}</td></tr>
+        <tr><td>Tipo de inmueble</td><td>${getTypeLabel(v.propertyType)}</td></tr>
+        <tr><td>Superficie</td><td>${v.sqm} m²</td></tr>
+        <tr><td>Habitaciones</td><td>${v.rooms}</td></tr>
+        <tr><td>Baños</td><td>${v.bathrooms}</td></tr>
+        <tr><td>Año de construcción</td><td>${v.year}</td></tr>
+        <tr><td>Estado</td><td>${getConditionLabel(v.condition)}</td></tr>
+      </table>
+
+      <h2>Resultado orientativo</h2>
+      <table>
+        <tr><td>Precio manual utilizado</td><td>${formatNumber(v.basePricePerSqm)} €/m²</td></tr>
+        <tr><td>Precio final ajustado</td><td>${formatNumber(v.pricePerSqm)} €/m²</td></tr>
+        <tr><td>Valor estimado</td><td>${formatEuro(v.estimated)}</td></tr>
+        <tr><td>Rango orientativo</td><td>${formatEuro(v.low)} - ${formatEuro(v.high)}</td></tr>
+        <tr><td>Nivel de precisión</td><td>${v.confidence}</td></tr>
+      </table>
+
+      <h2>Factores considerados</h2>
+      <div class="factors">
+        ${v.factors.map(factor => `<span class="badge">${escapeHTML(factor)}</span>`).join("")}
+      </div>
+
+      <h2>Observaciones</h2>
+      <p>${escapeHTML(v.notes)}</p>
+
+      <div class="disclaimer">
+        Esta valoración es orientativa y no sustituye una tasación oficial ni una valoración presencial profesional.
+        El precio final puede variar según demanda, documentación, estado real, ubicación exacta y mercado.
+      </div>
+    </div>
+
+    <div class="footer">
+      Indago Finques · indagofinques@gmail.com · 691 65 31 46
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      setTimeout(function(){ window.print(); }, 400);
+    };
+  <\/script>
+</body>
+</html>`;
+
+      const printWindow = window.open("", "_blank");
+      if (!printWindow) {
+        alert("El navegador ha bloqueado la ventana emergente. Permite pop-ups para descargar el informe.");
+        return;
+      }
+
+      printWindow.document.open();
+      printWindow.document.write(reportHTML);
+      printWindow.document.close();
+    }
+
+    function resetForm() {
+      document.getElementById("valuationForm").reset();
+      lastValuation = null;
+      document.getElementById("estimatedPrice").textContent = "—";
+      document.getElementById("estimatedRange").textContent = "Completa el formulario y calcula la valoración.";
+      document.getElementById("pricePerSqm").textContent = "—";
+      document.getElementById("confidence").textContent = "—";
+      document.getElementById("reportPreview").innerHTML = `
+        <h3>Resumen del informe</h3>
+        <p>Cuando pulses “Calcular valoración”, aquí aparecerá el resumen del inmueble y los factores que afectan al precio.</p>
+      `;
+      document.getElementById("factorBadges").innerHTML = "";
+    }
+
+    calculateValuation();
+  </script>
+</body>
+</html>
